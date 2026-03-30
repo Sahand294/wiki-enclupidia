@@ -1,0 +1,22 @@
+{% extends "encyclopedia/layout.html" %}
+
+{% block title %}
+    Edit/Create Page
+{% endblock %}
+
+{% block body %}
+    {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
+    <form action="" method="post">
+        {% csrf_token %}
+        <label for="content">Content:</label>
+        {% if content %}
+            <textarea id="content" name="content" required>{{ content }}</textarea>
+        {% else %}
+            <input id="title" name="title" placeholder="Page Title" required>
+            <textarea id="content" name="content" required></textarea>
+        {% endif %}
+        <button type="submit">Save</button>
+    </form>
+{% endblock %}
